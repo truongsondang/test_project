@@ -1,0 +1,17 @@
+date,owner,task,minutes,status,project
+2026-01-05,An,Thiết kế màn hình,120,Done,Website
+2026-01-05,Bình,"Viết tài liệu, phần 1",90,In Progress,Website
+2026-01-05,An,Thiết kế màn hình,120,Done,Website
+2026-01-05, an ,Họp nhóm,30,Done,Nội bộ
+2026-01-06,Chi,Kiểm thử,300,Done,Ứng dụng
+2026-01-06,Chi,Sửa lỗi,200,In Progress,Ứng dụng
+2026-01-06,Bình,Nhập dữ liệu,60,Done,Nội bộ
+2026-01-06,Bình,Nhập dữ liệu,75,Done,Nội bộ
+2026-01-07,Dũng,"Ghi chú ""gấp""
+gồm hai dòng",45,blocked,website
+2026-01-07,Dũng,Chờ phản hồi,0,Todo,Website
+2026-02-30,An,Ngày không có thật,30,Done,Website
+2026-01-07,Bình,Phút bị âm,-5,Done,Nội bộ
+2026-01-07,,Thiếu người làm,30,Done,Nội bộ
+2026-01-07,Chi,Sai trạng thái,30,Finished,Ứng dụng
+2026-01-07,Chi,Thiếu trường,30,Done

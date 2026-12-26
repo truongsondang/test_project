@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPulse</title>
+<style>
+  :root {
+    --ink: #1f1f1f; --muted: #5c5546; --bg: #f3ecdd; --card: #fffdf7; --head: #e4eef7;
+    --bar: #151515; --accent: #004d99; --line: #d9cdb2;
+    --warn: #f0ab00; --warn-ink: #1f1600; --warn-bg: #fff3c4; --error: #a30000; --error-bg: #fce3e1;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  h1 { margin: 0 0 16px; font-size: 1.6rem; line-height: 1.25; }
+  h2 { margin: 0 0 12px; font-size: 1.1rem; }
+  p { margin: 0 0 12px; }
+  .hint { color: var(--muted); }
+  .inner, main { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  main { padding-top: 24px; padding-bottom: 32px; }
+
+  .topbar { background: var(--bar); color: #fff; }
+  .topbar .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; }
+  .brand { font-size: 1.15rem; font-weight: 700; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button, .file { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--accent); border-radius: 22px; background: var(--card); color: var(--accent); cursor: pointer; }
+  button:hover, .file:hover { background: var(--head); }
+  button.primary { background: var(--accent); color: #fff; }
+  button.primary:hover { background: #003a73; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.link { padding: 0; border: 0; border-radius: 4px; background: none; font-weight: 600; text-decoration: underline; text-align: left; overflow-wrap: anywhere; }
+  .file { position: relative; }
+  .file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  :focus-visible, .file:focus-within { outline: 3px solid #5b9bd5; outline-offset: 2px; }
+
+  .panel { min-width: 0; margin-bottom: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  textarea, .reason input, #limit { width: 100%; padding: 8px 10px; border: 1px solid #857a60; border-radius: 6px; background: #fff; }
+  textarea { display: block; min-height: 180px; margin-bottom: 12px; font: 14px/1.5 Consolas, monospace; }
+  #message:empty { display: none; }
+  #message { overflow-wrap: anywhere; }
+  #message.error { padding: 12px 16px; border: 1px solid var(--error); border-left-width: 5px; border-radius: 6px; background: var(--error-bg); color: var(--error); font-weight: 600; }
+
+  .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }
+  .cards div { padding: 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--card); }
+  .cards .reviewed { background: var(--head); }
+  .cards .valid { border-top-color: #2e6b2e; }
+  .cards .error { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+  .cards .warning { border-color: var(--warn); background: var(--warn-bg); color: var(--warn-ink); }
+  dt { font-size: .85rem; }
+  dd { margin: 0; font-size: 1.6rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  .pair table { min-width: 460px; }
+  #records table { min-width: 1150px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .pair td { padding-top: 0; padding-bottom: 0; vertical-align: middle; }
+  th { background: var(--head); font-size: .85rem; white-space: nowrap; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .text { white-space: pre-wrap; }
+  .date { white-space: nowrap; }
+  tr.ERROR { background: var(--error-bg); }
+  tr.WARNING { background: var(--warn-bg); }
+  tr.ERROR td:first-child { box-shadow: inset 4px 0 var(--error); }
+  tr.WARNING td:first-child { box-shadow: inset 4px 0 var(--warn); }
+  tr.excluded .text, tr.excluded .num { text-decoration: line-through; }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+  .tag.ERROR { background: var(--error); color: #fff; }
+  .tag.WARNING { background: var(--warn); color: var(--warn-ink); }
+
+  #warnings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-bottom: 20px; }
+  #warnings > p { margin: 0; }
+  #errors { margin-bottom: 20px; }
+  .warning-card { padding: 14px 16px; border: 1px solid var(--warn); border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); }
+  .error-card { border-color: var(--error); background: var(--error-bg); color: var(--ink); }
+  .warning-card ul { margin: 0; padding: 0; list-style: none; }
+  .warning-card li { padding: 10px 0; border-top: 1px solid var(--line); }
+  .warning-card li:last-child { padding-bottom: 0; }
+  .record-line { margin-bottom: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .record-line.excluded { text-decoration: line-through; }
+  .decision { margin-bottom: 6px; font-weight: 600; overflow-wrap: anywhere; }
+  .reason label { display: block; margin-bottom: 8px; }
+  .reason input, #limit { min-height: 44px; }
+  #limit { width: 6em; }
+  .problem { margin: 0 0 8px; color: var(--error); font-weight: 600; }
+
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+  .section-head h2 { margin: 0; }
+  #trace { margin-bottom: 12px; }
+  #trace-title { overflow-wrap: anywhere; }
+
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pair, #warnings { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .cards div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .topbar .actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .panel { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <span class="brand">WorkPulse</span>
+    <div class="actions">
+      <label class="file">Mở file CSV<input id="file" type="file" accept=".csv,text/csv"></label>
+      <button id="paste" type="button" aria-expanded="false" aria-controls="paste-panel">Dán CSV</button>
+      <button id="sample" type="button">Dữ liệu mẫu</button>
+      <button id="clear" type="button">Xóa</button>
+    </div>
+  </div>
+</header>
+<main>
+  <h1>Tổng hợp nhật ký công việc</h1>
+
+  <section id="paste-panel" class="panel" hidden>
+    <h2><label for="csv">Nội dung CSV</label></h2>
+    <textarea id="csv" spellcheck="false"></textarea>
+    <button id="analyze" class="primary" type="button">Phân tích</button>
+  </section>
+
+  <p id="message" role="status"></p>
+
+  <section id="empty" class="panel">
+    <h2>Chưa có dữ liệu</h2>
+    <p>Bấm "Mở file CSV", "Dán CSV" hoặc "Dữ liệu mẫu" ở thanh trên để bắt đầu.</p>
+    <p>Dòng đầu của CSV phải có đúng sáu cột: date, owner, task, minutes, status, project.</p>
+    <p class="hint">Dữ liệu chỉ nằm trên trang này và mất khi đóng hoặc tải lại.</p>
+  </section>
+
+  <div id="results" hidden>
+    <dl id="summary" class="cards"></dl>
+
+    <div class="pair">
+      <section class="panel">
+        <h2>Theo người</h2>
+        <div id="owners" class="scroll" role="region" aria-label="Bảng theo người" tabindex="0"></div>
+      </section>
+      <section class="panel">
+        <h2>Theo dự án</h2>
+        <div id="projects" class="scroll" role="region" aria-label="Bảng theo dự án" tabindex="0"></div>
+      </section>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>Cảnh báo cần duyệt</h2>
+        <form id="limit-form" class="actions" novalidate>
+          <label for="limit">Ngưỡng quá tải (phút/ngày)</label>
+          <input id="limit" inputmode="numeric" autocomplete="off" aria-describedby="limit-problem">
+          <button type="submit">Áp dụng</button>
+        </form>
+      </div>
+      <p id="limit-problem" class="problem" role="alert" hidden></p>
+      <p id="progress" class="hint"></p>
+      <div id="warnings"></div>
+    </section>
+
+    <section>
+      <h2>Lỗi cần duyệt</h2>
+      <p class="hint">Duyệt chỉ để lưu trạng thái. Bản ghi ERROR không bao giờ được tính vào tổng.</p>
+      <div id="errors"></div>
+    </section>
+
+    <section id="details" class="panel">
+      <div class="section-head">
+        <h2>Tất cả bản ghi</h2>
+        <div class="actions">
+          <button id="export-issues" type="button">Xuất lỗi và cảnh báo (CSV)</button>
+          <button id="export-log" type="button">Xuất nhật ký quyết định (CSV)</button>
+        </div>
+      </div>
+      <div id="trace" class="actions" hidden>
+        <strong id="trace-title" tabindex="-1"></strong>
+        <button id="trace-clear" type="button">Bỏ lọc</button>
+      </div>
+      <div id="records" class="scroll" role="region" aria-label="Bảng tất cả bản ghi" tabindex="0"></div>
+    </section>
+  </div>
+</main>
+<script src="src/core.js"></script>
+<script src="src/review.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

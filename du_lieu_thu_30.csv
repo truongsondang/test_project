@@ -1,0 +1,31 @@
+date,owner,task,minutes,status,project
+2026-05-04,An,Viết báo cáo,120,Done,Alpha
+2026-05-04,An,Họp nhóm,60,Done,Alpha
+2026-05-04,Bình,Kiểm thử đăng nhập,200,In Progress,Beta
+2026-05-04,Chi,Thiết kế giao diện,500,Done,Alpha
+2026-05-04,Dũng,Sửa lỗi xuất file,240,Done,Beta
+2026-05-04,Dũng,Viết tài liệu,180,Done,Beta
+2026-05-04,Dũng,Hỗ trợ khách hàng,90,Todo,Gamma
+2026-05-04,Giang,Phân tích yêu cầu,0,Blocked,Gamma
+2026-05-05,An,Cập nhật đặc tả,240,Done,Alpha
+2026-05-05,An,Triển khai bản vá,241,In Progress,Alpha
+2026-05-05,Bình,Rà soát mã,480,Done,Beta
+2026-05-05,Chi,"Họp, nhà cung cấp",45,Done,Gamma
+2026-05-05,,Dọn dữ liệu,30,Done,Alpha
+2026-05-05,Dũng,,60,Done,Beta
+2026-05-05,Giang,Soạn hướng dẫn,,Todo,Gamma
+2026-05-05,Giang,Kiểm tra báo cáo,75,,Gamma
+2026-05-05,An,Đào tạo người mới,90,Done,
+,Bình,Viết test,60,Done,Beta
+2026-05-06,An,Viết báo cáo,100,Done,Alpha
+2026-05-06,An,Viết báo cáo,100,Done,Alpha
+2026-05-06,Bình,Tích hợp API,150,Done,Beta
+2026-05-06,Bình,Tích hợp API,180,Done,Beta
+2026-05-06,Chi,Tối ưu truy vấn,720,In Progress,Beta
+2026-05-06,Dũng,Gửi báo giá,-30,Done,Gamma
+2026-05-06,Giang,Chuẩn bị demo,45.5,Todo,Alpha
+2026-05-07,"  an  ",Họp khách hàng,200,done,alpha
+2026-05-07,AN,Sửa giao diện,300,Done,ALPHA
+2026-05-07,Bình,Nghiệm thu,60,Finished,Beta
+2026-05-07,Chi,Cập nhật kế hoạch,30,Done,Gamma
+2026-02-30,Giang,Lập lịch,60,Todo,Gamma
